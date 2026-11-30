@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Espace gérant{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Espace gérant</h1>
+  {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="username">Identifiant</label>
+    <input id="username" name="username" required autocomplete="username">
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password">
+    <button>Se connecter</button>
+  </form>
+</div>
+{% endblock %}

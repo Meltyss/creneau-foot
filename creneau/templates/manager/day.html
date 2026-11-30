@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Journée du {{ day|long_date }}{% endblock %}
+{% macro hidden() %}
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="date" value="{{ day.isoformat() }}">
+{% endmacro %}
+{% block content %}
+<h1>{{ day|long_date|capitalize }}</h1>
+<nav class="days" aria-label="Changer de jour">
+  <a href="{{ url_for('manager.day_view', date=previous.isoformat()) }}">Jour précédent</a>
+  <a href="{{ url_for('manager.day_view') }}">Aujourd'hui</a>
+  <a href="{{ url_for('manager.day_view', date=following.isoformat()) }}">Jour suivant</a>
+</nav>
+<p>{{ match_count }} match{{ "s" if match_count > 1 }} réservé{{ "s" if match_count > 1 }}.
+   {{ collected|dinars }} encaissés sur {{ expected|dinars }}.</p>
+
+<div class="scroll">
+  <table class="grid manager">
+    <thead>
+      <tr>
+        <th scope="col">Heure</th>
+        {% for pitch in pitches %}<th scope="col">{{ pitch.name }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for hour in hours %}
+        <tr>
+          <th scope="row">{{ hour }} h</th>
+          {% for pitch in pitches %}
+            {% set slot = taken.get((pitch.id, hour)) %}
+            <td>
+              {% if slot %}
+                <strong>{{ slot.label }}</strong>
+                {% if slot.kind == "player" %}
+                  <a href="tel:{{ slot.phone }}">{{ slot.phone|phone }}</a>
+                  {% if slot.paid_at %}
+                    <span class="paid">Payé, {{ slot.price|dinars }}</span>
+                  {% else %}
+                    <form method="post" action="{{ url_for('manager.pay', booking_id=slot.id) }}">
+                      {{ hidden() }}
+                      <button>Encaisser {{ slot.price|dinars }}</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+                <details>
+                  <summary>{{ "Libérer" if slot.kind == "blocked" else "Annuler" }}</summary>
+                  <form method="post" action="{{ url_for('manager.cancel', booking_id=slot.id) }}">
+                    {{ hidden() }}
+                    <button class="danger">Confirmer</button>
+                  </form>
+                </details>
+              {% elif is_past(hour) %}
+                <span class="past">Libre</span>
+              {% else %}
+                <details>
+                  <summary>Bloquer</summary>
+                  <form method="post" action="{{ url_for('manager.block') }}">
+                    {{ hidden() }}
+                    <input type="hidden" name="pitch" value="{{ pitch.id }}">
+                    <input type="hidden" name="hour" value="{{ hour }}">
+                    <input name="reason" maxlength="60" placeholder="Motif" aria-label="Motif du blocage">
+                    <button>Bloquer</button>
+                  </form>
+                </details>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

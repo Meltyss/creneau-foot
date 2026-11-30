@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Annuler une réservation{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Annuler une réservation</h1>
+  <p>Possible en ligne jusqu'à 3 heures avant le match.</p>
+  {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="reference">Code de réservation</label>
+    <input id="reference" name="reference" required maxlength="6" autocapitalize="characters"
+           autocomplete="off" value="{{ request.form.get('reference', '') }}">
+    <label for="phone">Mobile utilisé pour réserver</label>
+    <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel"
+           value="{{ request.form.get('phone', '') }}">
+    <button class="danger">Annuler la réservation</button>
+  </form>
+</div>
+{% endblock %}

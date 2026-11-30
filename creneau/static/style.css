@@ -1,0 +1,110 @@
+:root {
+  --chalk: #f4f6f3;
+  --white: #fff;
+  --ink: #14231b;
+  --muted: #596a60;
+  --line: #cfd8d1;
+  --turf: #17633f;
+  --dusk: #1d2b4a;
+  --lamp: #ffd35c;
+  --red: #a32a20;
+
+  color-scheme: light;
+  font: 16px/1.5 Archivo, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--chalk); color: var(--ink); }
+a { color: var(--turf); }
+:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+
+.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--turf);
+  /* The centre line of a pitch. */
+  border-bottom: 4px solid var(--white);
+}
+.site a, .site .link { color: var(--white); }
+.brand { font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+.site nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.site form { margin: 0; }
+
+main { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.narrow { max-width: 26rem; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.2; }
+
+button, input { font: inherit; border-radius: 6px; }
+input { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--line); background: var(--white); }
+button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  background: var(--turf);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+button.danger { background: var(--red); }
+button.link { padding: 0; background: none; font-weight: 400; text-decoration: underline; }
+.stack { display: grid; gap: 0.35rem; }
+.stack label { margin-top: 0.5rem; font-weight: 500; }
+.stack button { margin-top: 1rem; }
+
+.notice { padding: 0.75rem 1rem; background: #fff3cc; border-radius: 6px; }
+.notice.error { background: #fbe3e0; color: #7a1b13; }
+.hint { color: var(--muted); }
+
+.days { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
+.days a {
+  flex: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.days a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+.scroll { overflow-x: auto; }
+.grid { width: 100%; border-collapse: collapse; background: var(--white); table-layout: fixed; min-width: 22rem; }
+.grid th, .grid td { padding: 0.25rem; border-bottom: 1px solid var(--line); text-align: center; }
+.grid thead th { padding: 0.6rem 0.25rem; vertical-align: bottom; }
+.grid thead th:first-child { width: 4rem; }
+.grid small { display: block; font-weight: 400; color: var(--muted); }
+.grid tbody th { font-variant-numeric: tabular-nums; font-weight: 500; }
+.free, .taken, .past { display: block; padding: 0.45rem 0.25rem; border-radius: 4px; }
+.free { border: 1px solid var(--turf); font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.free:hover { background: var(--turf); color: var(--white); }
+.taken { background: repeating-linear-gradient(45deg, #e5eae6 0 6px, #f1f4f1 6px 12px); color: var(--muted); }
+.past { color: #8a968e; }
+
+/* Evening rows: the sky darkens and the lamps come on. */
+.grid .night { background: var(--dusk); color: var(--white); }
+.night th, .night td { border-color: #33446b; }
+.night .free { border-color: var(--lamp); color: var(--lamp); }
+.night .free:hover { background: var(--lamp); color: var(--dusk); }
+.night .taken { background: #2b3a5e; color: #b8c2da; }
+.night .past { color: #8e9ab8; }
+
+.manager { min-width: 34rem; }
+.manager td { vertical-align: top; text-align: left; font-size: 0.9rem; padding: 0.5rem; }
+.manager td > * { display: block; margin: 0 0 0.25rem; }
+.manager td button { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+.manager summary { cursor: pointer; color: var(--muted); }
+.manager details form { display: grid; gap: 0.35rem; margin-top: 0.35rem; }
+.paid { color: var(--turf); font-weight: 600; }
+
+@media (max-width: 30rem) {
+  .grid:not(.manager) { min-width: 0; font-size: 0.85rem; }
+  .grid:not(.manager) thead th:first-child { width: 3rem; }
+}
+
+.code { font-size: 2.5rem; font-weight: 800; letter-spacing: 0.15em; margin: 0.5rem 0 1.5rem; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; }
+dt { color: var(--muted); }
+dd { margin: 0; }

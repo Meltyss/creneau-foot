@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Réservation {{ booking.reference }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  {% if booking.cancelled_at %}
+    <h1>Réservation annulée</h1>
+  {% else %}
+    <h1>C'est réservé</h1>
+    <p>Notez ce code. Il vous sera demandé pour annuler.</p>
+    <p class="code">{{ booking.reference }}</p>
+  {% endif %}
+  <dl>
+    <dt>Terrain</dt><dd>{{ booking.pitch_name }}</dd>
+    <dt>Quand</dt><dd>{{ booking.starts_at|long_date }}, {{ booking.starts_at[11:13]|int|hour_range }}</dd>
+    <dt>Au nom de</dt><dd>{{ booking.label }}</dd>
+    <dt>À payer</dt><dd>{{ booking.price|dinars }}</dd>
+  </dl>
+  <p><a href="{{ url_for('public.schedule') }}">Revenir aux horaires</a></p>
+</div>
+{% endblock %}

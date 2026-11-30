@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Terrains libres le {{ day|long_date }}</h1>
+
+<nav class="days" aria-label="Choisir un jour">
+  {% for item in days %}
+    <a href="{{ url_for('public.schedule', date=item.isoformat()) }}"
+       {% if item == day %}aria-current="date"{% endif %}>
+      {{ "Auj." if loop.first else item|short_day }}
+    </a>
+  {% endfor %}
+</nav>
+
+{% if not pitches %}
+  <p>Aucun terrain n'est encore enregistré.</p>
+{% else %}
+<div class="scroll">
+  <table class="grid">
+    <thead>
+      <tr>
+        <th scope="col">Heure</th>
+        {% for pitch in pitches %}
+          <th scope="col">{{ pitch.name }}<small>{{ pitch.surface }}</small></th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for hour in hours %}
+        <tr {% if hour >= night_from %}class="night"{% endif %}>
+          <th scope="row">{{ hour }} h</th>
+          {% for pitch in pitches %}
+            <td>
+              {% if is_past(hour) %}
+                <span class="past">Passé</span>
+              {% elif (pitch.id, hour) in taken %}
+                <span class="taken">Pris</span>
+              {% else %}
+                <a class="free"
+                   href="{{ url_for('public.book', terrain=pitch.id, date=day.isoformat(), heure=hour) }}"
+                   aria-label="Réserver {{ pitch.name }} de {{ hour|hour_range }}">
+                  {{ price_at(hour, pitch.day_price, pitch.night_price)|dinars }}
+                </a>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="hint">À partir de {{ night_from }} h, les projecteurs sont allumés et le tarif du soir s'applique. Paiement sur place.</p>
+{% endif %}
+{% endblock %}
